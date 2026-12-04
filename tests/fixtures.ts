@@ -1,6 +1,10 @@
-import { test as base } from '@playwright/test';
+import { test as base, Page } from '@playwright/test';  
 
-export const test = base.extend({
+type MyFixtures = {                                      
+    loggedInPage: Page;
+};
+
+export const test = base.extend<MyFixtures>({              
     loggedInPage: async ({ page }, use) => {
         await page.goto('');
         await page.getByTestId('username').fill('standard_user');
