@@ -35,6 +35,7 @@ export class InventoryPage {
 
     async goToProductDetail(itemIndex: number) {
         await this.page.getByTestId(`item-${itemIndex}-title-link`).click();
+        await this.page.waitForURL(/inventory-item\.html/);
     }
 
     async removeProduct(productName: string) {
